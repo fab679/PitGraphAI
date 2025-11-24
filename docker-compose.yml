@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  pitgraph-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pitgraph-ai
+    ports:
+      - "8000:8000"  # API
+      - "8501:8501"  # Dashboard
+    environment:
+      # Neo4j Sandbox Connection
+      - NEO4J_URI=${NEO4J_URI}
+      - NEO4J_USER=${NEO4J_USER:-neo4j}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD}
+      - NEO4J_DATABASE=${NEO4J_DATABASE:-neo4j}
+      
+      # Application settings
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - LOG_LEVEL=INFO
+      - EMBEDDING_DIMENSION=64
+      
+    volumes:
+      # Mount data directory (read-only)
+      - ./data:/app/data:ro
+      
+      # Mount models and results (read-write for persistence)
+      - ./models:/app/models
+      - ./results:/app/results
+      - ./logs:/app/logs
+      
+      # Mount .env file
+      - ./.env:/app/.env:ro
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    
+    # Run setup then startup
+    command: ["/bin/bash", "-c", "./setup.sh && ./startup.sh"]
+
+networks:
+  default:
+    name: pitgraph-network

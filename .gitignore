@@ -1,0 +1,68 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+ENV/
+env/
+
+# Kiro (internal development)
+.kiro/
+
+# Models (keep structure, trained models are large)
+models/*.pkl
+models/*.json
+!models/.gitkeep
+
+# Examples
+examples/
+
+# Data files (datasets not included in repository)
+data/
+
+# Logs
+logs/
+*.log
+
+# Environment files (sensitive credentials)
+.env
+.env.local
+.env.*.local
+
+# Results (generated files)
+results/*.json
+!results/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing files
+*_test.py
+test_*.py
+.pytest_cache/
+
+# Internal documentation
+*_INTERNAL.md
+TESTING_*.md
+DEBUG_*.md
+FIXES_*.md
+
+# Docker
+.dockerignore
+
+# Temporary
+*.tmp
+*.bak
